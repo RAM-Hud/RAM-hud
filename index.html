@@ -3,682 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R.A.M Hudhaif — Personal Website</title>
-  <meta name="description" content="Hi, I'm R.A.M Hudhaif." />
+  <title>RAM-hud — Portfolio</title>
+  <meta name="description" content="Personal portfolio of RAM-hud" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================
-       1. LIGHT THEME VARIABLES
-       ========================================= */
     :root {
       --bg: #ffffff;
       --bg-soft: #f8fafc;
-      --surface: #ffffff;
       --text: #0f172a;
       --text-muted: #475569;
       --border: #e2e8f0;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --soft-bg: #ecfdf5;
-      --soft-border: #a7f3d0;
-      --blob-1: rgba(16, 185, 129, 0.14);
-      --blob-2: rgba(14, 165, 233, 0.11);
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-tint: #dbeafe;
+      --orb-1: rgba(59, 130, 246, 0.14);
+      --orb-2: rgba(99, 102, 241, 0.12);
       --max-width: 1020px;
-      --radius: 18px;
+      --radius: 20px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: var(--accent); text-decoration: none; transition: all 0.2s ease; }
     a:hover { color: var(--accent-hover); }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* =========================================
-       2. DECORATIVE BACKGROUND LAYERS
-       ========================================= */
-    .hero-backdrop {
-      position: relative;
-      background-color: var(--bg);
-      overflow: hidden;
-    }
-
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .orb-1 {
-      width: 420px;
-      height: 420px;
-      background: var(--blob-1);
-      top: -120px;
-      right: -80px;
-    }
-
-    .orb-2 {
-      width: 340px;
-      height: 340px;
-      background: var(--blob-2);
-      bottom: -80px;
-      left: -100px;
-    }
-
-    /* =========================================
-       3. GLASSY WHITE NAVIGATION
-       ========================================= */
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 2; }
+    /* Sticky glassy white header */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.85);
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
     }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 68px;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .logo-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--soft-bg);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.75rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .logo { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.05rem; color: var(--text); letter-spacing: -0.02em; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint); }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+    .nav-links a { color: var(--text-muted); font-size: 0.92rem; font-weight: 600; }
     .nav-links a:hover { color: var(--accent); }
-
-    /* =========================================
-       4. HERO SECTION & DECORATED PHOTO FRAME
-       ========================================= */
+    /* Decorated Hero with white base, pattern, and soft ambient orbs */
     .hero {
-      padding: 5.5rem 0 5rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
-
-    .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--soft-border);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 4.6vw, 3.35rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      max-width: 52ch;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.8rem 1.5rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 8px 20px -6px var(--accent);
-      border: none;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* Decorative Photo Frame */
-    .photo-stage {
       position: relative;
-      max-width: 360px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .photo-offset-bg {
-      position: absolute;
-      inset: 14px -14px -14px 14px;
-      border-radius: 24px;
-      background: var(--soft-bg);
-      border: 1.5px dashed var(--soft-border);
-      z-index: 0;
-    }
-
-    .photo-card {
-      position: relative;
-      z-index: 1;
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
-    }
-
-    .hero-img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 16px;
-      background: var(--soft-bg);
-    }
-
-    .floating-badge {
-      position: absolute;
-      bottom: -14px;
-      left: -14px;
-      z-index: 2;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.95rem;
-      border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .floating-badge span {
-      color: var(--accent);
-    }
-
-    /* =========================================
-       5. SECTIONS & DECORATIVE HEADERS
-       ========================================= */
-    section.content-sec {
-      padding: 5rem 0;
-      position: relative;
-    }
-
-    section.alt-bg {
-      background-color: var(--bg-soft);
-      border-top: 1px solid var(--border);
+      padding: 4.5rem 0 5rem;
+      background-color: #ffffff;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px); background-size: 24px 24px;
+      overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
-
-    .section-head {
-      margin-bottom: 2.5rem;
-    }
-
-    .section-kicker {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text);
-    }
-
-    /* =========================================
-       6. FANNED IMAGE STACK SECTION
-       ========================================= */
-    .stack-section {
-      display: flex;
-      flex-direction: column;
+    .orb { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 1; }
+    .orb-1 { width: 340px; height: 340px; background: var(--orb-1); top: -80px; right: -60px; }
+    .orb-2 { width: 280px; height: 280px; background: var(--orb-2); bottom: -90px; left: -60px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 3.5rem; align-items: center; }
+    .hero-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 2.5rem;
-      padding: 2rem 0;
-    }
-
-    .stack-container {
-      position: relative;
-      width: 320px;
-      height: 420px;
-      margin: 2rem auto;
-      perspective: 1000px;
-      cursor: pointer;
-    }
-
-    .stack-card {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.1);
-      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, z-index 0.1s;
-      transform-origin: center bottom;
-      user-select: none;
-    }
-
-    .stack-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 16px;
-      background: var(--bg-soft);
-    }
-
-    /* Stack fanning styles (applied via JS based on depth) */
-    .stack-card:nth-child(1) { transform: rotate(-5deg) translate(-25px, -12px); z-index: 1; }
-    .stack-card:nth-child(2) { transform: rotate(4deg) translate(22px, -8px); z-index: 2; }
-    .stack-card:nth-child(3) { transform: rotate(-2deg) translate(-10px, -4px); z-index: 3; }
-    .stack-card:nth-child(4) { transform: rotate(0deg) translate(0, 0); z-index: 4; }
-
-    /* Gallery Controls */
-    .stack-controls-wrapper {
-      width: 100%;
-      max-width: 620px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-    }
-
-    .stack-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .stack-counter {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stack-caption {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .stack-nav-btns {
-      display: flex;
       gap: 0.5rem;
-    }
-
-    .stack-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 1rem;
-    }
-
-    .stack-btn:hover {
-      border-color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-tint);
       color: var(--accent);
-      background: var(--soft-bg);
-      transform: scale(1.05);
-    }
-
-    /* Add Photo Button */
-    .add-photo-btn {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--soft-bg);
-      border: 1px dashed var(--soft-border);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .add-photo-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-style: solid;
-    }
-
-    /* =========================================
-       7. PROJECT CARDS
-       ========================================= */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-      transition: all 0.25s ease;
-    }
-
-    .card:hover {
-      border-color: var(--soft-border);
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.09);
-    }
-
-    .card-top-accent {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .card-num {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--accent);
-      background: var(--soft-bg);
-      padding: 0.25rem 0.65rem;
+      padding: 0.4rem 0.9rem;
       border-radius: 999px;
+      margin-bottom: 1.15rem;
     }
-
-    .card-sparkle {
-      color: var(--soft-border);
-      font-size: 1rem;
-    }
-
-    .card h3 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      margin-bottom: 0.55rem;
-      color: var(--text);
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .card-links a {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    /* =========================================
-       8. ABOUT & SKILLS
-       ========================================= */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    .about-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-    }
-
-    .about-text p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-      font-size: 1rem;
-    }
-
+    .badge-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .hero h1 { font-size: clamp(2.15rem, 4.6vw, 3.25rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; margin-bottom: 1.15rem; color: var(--text); }
+    .hero p { font-size: 1.08rem; color: var(--text-muted); max-width: 52ch; margin-bottom: 2rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.5rem; border-radius: 12px; font-weight: 600; font-size: 0.94rem; transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 10px 20px -10px var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: var(--text); border: 1px solid var(--border); box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    /* Decorative offset dashed frame around hero portrait */
+    .hero-photo-wrap { position: relative; max-width: 340px; width: 100%; margin: 0 auto; }
+    .photo-frame-deco { position: absolute; inset: 14px -14px -14px 14px; border: 2px dashed var(--accent-tint); border-radius: 26px; background: var(--accent-soft); z-index: 0; }
+    .hero-photo { position: relative; z-index: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 24px; border: 4px solid #ffffff; box-shadow: 0 22px 45px -16px rgba(15, 23, 42, 0.18); background: #f1f5f9; display: block; }
+    .photo-chip { position: absolute; z-index: 2; bottom: 18px; left: -16px; background: #ffffff; border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.78rem; font-weight: 700; color: var(--text); box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.15); }
+    /* Sections */
+    .content-sec { padding: 4.75rem 0; background: #ffffff; }
+    .alt-bg { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 580px; margin: 0 auto 2.75rem; }
+    .section-kicker { display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-tint); padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 0.7rem; }
+    .section-head h2 { font-size: clamp(1.65rem, 3.2vw, 2.2rem); font-weight: 800; letter-spacing: -0.025em; }
+    /* Project Cards */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .card { position: relative; overflow: hidden; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08); transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+    .card-accent-line { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-tint)); opacity: 0.85; }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent-tint); box-shadow: 0 18px 36px -16px rgba(15, 23, 42, 0.14); }
+    .card-num { display: inline-block; font-size: 0.78rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 0.2rem 0.55rem; border-radius: 8px; margin-bottom: 0.9rem; }
+    .card h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 0.55rem; letter-spacing: -0.01em; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.25rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+    .tag { font-size: 0.75rem; font-weight: 600; padding: 0.24rem 0.68rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-tint); }
+    .card-links a { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+    /* Stacked Photo Deck Gallery (fanned rounded card stack) */
+    .gallery-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .gallery-subtitle { color: var(--text-muted); font-size: 0.96rem; margin-top: 0.35rem; }
+    .stack-stage { position: relative; width: 100%; max-width: 300px; height: 380px; margin: 2.6rem auto 1.75rem; user-select: none; touch-action: pan-y; cursor: pointer; }
+    .stack-card { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: #ffffff; border: 3px solid #ffffff; box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.08); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; will-change: transform; }
+    .stack-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .stack-card[data-pos="0"] { z-index: 40; transform: translate3d(0, 6px, 0) rotate(1.5deg) scale(1); }
+    .stack-card[data-pos="0"]:hover { transform: translate3d(0, 2px, 0) rotate(0.5deg) scale(1.015); }
+    .stack-card[data-pos="1"] { z-index: 30; transform: translate3d(-26px, -6px, 0) rotate(-6deg) scale(0.95); opacity: 0.98; }
+    .stack-card[data-pos="2"] { z-index: 20; transform: translate3d(24px, -12px, 0) rotate(5.5deg) scale(0.93); opacity: 0.95; }
+    .stack-card[data-pos="3"] { z-index: 10; transform: translate3d(-4px, -24px, 0) rotate(-3deg) scale(0.89); opacity: 0.9; }
+    .stack-card[data-pos="hidden"] { z-index: 1; transform: translate3d(0, -18px, 0) scale(0.85); opacity: 0; pointer-events: none; }
+    .stack-card.is-flipping { transform: translate3d(115%, -10px, 0) rotate(14deg) scale(0.92) !important; opacity: 0 !important; }
+    .stack-meta { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; }
+    .stack-caption { font-size: 0.95rem; font-weight: 600; color: var(--text); min-height: 1.4em; }
+    .stack-controls { display: inline-flex; align-items: center; gap: 0.75rem; background: var(--bg-soft); border: 1px solid var(--border); padding: 0.35rem 0.5rem; border-radius: 999px; }
+    .stack-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #ffffff; color: var(--text); font-size: 1rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+    .stack-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
+    .stack-counter { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); min-width: 48px; text-align: center; }
+    /* About & Skills */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.75rem; align-items: stretch; }
+    .about-card { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.08); }
+    .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
     .about-text p:last-child { margin-bottom: 0; }
-
-    .skills-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: var(--text);
-    }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      list-style: none;
-    }
-
-    .skills-list li {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
-    }
-
-    .skill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* =========================================
-       9. CONTACT BOX & FOOTER
-       ========================================= */
-    .contact-box {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #ffffff 0%, var(--soft-bg) 100%);
-      border: 1px solid var(--soft-border);
-      border-radius: 24px;
-      padding: 3.25rem 2rem;
-      text-align: center;
-      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.07);
-    }
-
-    .contact-box h2 {
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      font-weight: 800;
-      margin-bottom: 0.75rem;
-    }
-
-    .contact-box p {
-      color: var(--text-muted);
-      max-width: 48ch;
-      margin: 0 auto 1.85rem;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-top: 1.75rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* =========================================
-       10. RESPONSIVE MOBILE STYLES
-       ========================================= */
-    @media (max-width: 780px) {
-      .hero { padding: 3.5rem 0 4rem; }
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 2.75rem;
-        text-align: center;
-      }
+    .skills-title { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.55rem; list-style: none; }
+    .skills-list li { background: var(--bg-soft); border: 1px solid var(--border); padding: 0.45rem 0.9rem; border-radius: 10px; font-size: 0.86rem; font-weight: 600; color: var(--text); }
+    /* Contact Box */
+    .contact-box { position: relative; overflow: hidden; background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%); border: 1px solid var(--accent-tint); border-radius: 28px; padding: 3.25rem 2rem; text-align: center; box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.12); }
+    .contact-box h2 { font-size: clamp(1.7rem, 3.2vw, 2.25rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.75rem; }
+    .contact-box p { color: var(--text-muted); max-width: 48ch; margin: 0 auto 1.75rem; }
+    .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.5rem; }
+    .social-links a { font-size: 0.92rem; font-weight: 600; color: var(--text-muted); background: #ffffff; border: 1px solid var(--border); padding: 0.45rem 1rem; border-radius: 999px; }
+    .social-links a:hover { color: var(--accent); border-color: var(--accent); }
+    /* Footer */
+    footer { border-top: 1px solid var(--border); background: #ffffff; padding: 2rem 0; text-align: center; font-size: 0.86rem; color: var(--text-muted); }
+    /* Responsive Mobile Rules */
+    @media (max-width: 768px) {
+      .hero { padding: 3.25rem 0 3.75rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
       .btn-group { justify-content: center; }
-      .photo-stage { order: -1; max-width: 280px; }
+      .hero-photo-wrap { order: -1; max-width: 270px; }
+      .photo-chip { left: 50%; transform: translateX(-50%); white-space: nowrap; }
       .about-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 1.1rem; }
-      .stack-container { width: 270px; height: 350px; }
-      .stack-controls-wrapper { flex-direction: column; text-align: center; gap: 0.75rem; }
+      .nav-links { gap: 0.95rem; }
+      .nav-links a { font-size: 0.84rem; }
+      .stack-stage { max-width: 260px; height: 335px; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navigation -->
+  <!-- Sticky Glass Navigation -->
   <header>
     <div class="container nav">
-      <a href="#" class="logo">
-        <span class="logo-dot"></span>
-        <span>R.A.M Hudhaif</span>
-      </a>
+      <a href="#" class="logo"><span class="logo-dot"></span>RAM-hud</a>
       <ul class="nav-links">
         <li><a href="#projects">Work</a></li>
         <li><a href="#gallery">Gallery</a></li>
@@ -687,131 +174,196 @@
       </ul>
     </div>
   </header>
-
   <!-- Hero Section -->
-  <div class="hero-backdrop">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow-pill">
-            <span class="eyebrow-dot"></span>
-            <span>Bsc.Hons Mectronic UG</span>
-          </div>
-          <h1>Talking and Thinking...</h1>
-          <p>Hi, I'm R.A.M Hudhaif.</p>
-          <div class="btn-group">
-            <a href="#projects" class="btn btn-primary">Explore My Work &rarr;</a>
-            <a href="#contact" class="btn btn-secondary">Say Hello</a>
-          </div>
-        </div>
-
-        <div class="photo-stage">
-          <div class="photo-offset-bg"></div>
-          <div class="photo-card">
-            <img
-              src="presentation.jpg"
-              alt="R.A.M Hudhaif portrait"
-              class="hero-img"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x760/ecfdf5/059669?text=R.A.M%20Hudhaif';"
-            />
-          </div>
-          <div class="floating-badge">
-            <span>✦</span> R.A.M Hudhaif
-          </div>
+  <section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge"><span class="badge-pulse"></span>Developer &amp; Speaker</span>
+        <h1>Sharing ideas, building clean web projects.</h1>
+        <p>Welcome to my corner of the web. I enjoy turning technical concepts into clear talks, helpful tools, and clean digital experiences.</p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">Explore Work &rarr;</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
         </div>
       </div>
-    </section>
-  </div>
-
-  <!-- Captured Moments (Fanned Image Stack Gallery Section) -->
-  <section id="gallery" class="content-sec">
-    <div class="container">
-      <div class="section-head" style="text-align: center; margin-bottom: 1.5rem;">
-        <span class="section-kicker">Moments &amp; Events</span>
-        <h2>Captured Moments</h2>
-        <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 1rem;">Click cards or use buttons to cycle through photos</p>
-      </div>
-
-      <div class="stack-section">
-        <!-- Interactive Fanned Image Stack -->
-        <div class="stack-container" id="photoStack" onclick="cycleStack()">
-          <!-- Card 4 (Top) -->
-          <div class="stack-card" data-caption="Keynote Presentation — Speech & Tech">
-            <img src="presentation.jpg" alt="Presentation photo" onerror="this.src='https://placehold.co/600x800/ecfdf5/059669?text=Presentation+Moment'">
-          </div>
-          <!-- Card 3 -->
-          <div class="stack-card" data-caption="Mechatronics & Robotics Lab Session">
-            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="Mechatronics Lab">
-          </div>
-          <!-- Card 2 -->
-          <div class="stack-card" data-caption="Public Speaking & Workshop Group">
-            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Workshop Group">
-          </div>
-          <!-- Card 1 (Bottom) -->
-          <div class="stack-card" data-caption="Tech Project Showcase">
-            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="Tech Showcase">
-          </div>
-        </div>
-
-        <!-- Stack Controls -->
-        <div class="stack-controls-wrapper">
-          <div class="stack-meta">
-            <span class="stack-counter" id="stackCounter">Photo 1 of 4</span>
-            <span class="stack-caption" id="stackCaption">Keynote Presentation — Speech & Tech</span>
-          </div>
-          <div class="stack-nav-btns">
-            <button class="stack-btn" onclick="prevCard(); event.stopPropagation();" aria-label="Previous photo">&larr;</button>
-            <button class="stack-btn" onclick="cycleStack(); event.stopPropagation();" aria-label="Next photo">&rarr;</button>
-            <button class="add-photo-btn" onclick="addPhotoPrompt(); event.stopPropagation();">+ Add Photo</button>
-          </div>
-        </div>
+      <div class="hero-photo-wrap">
+        <div class="photo-frame-deco"></div>
+        <img src="presentation.jpg" alt="RAM-hud" class="hero-photo" onerror="this.onerror=null;this.src='https://placehold.co/540x680/f1f5f9/334155?text=RAM-hud';" />
+        <div class="photo-chip">&#10024; RAM-hud</div>
       </div>
     </div>
   </section>
-
-  <!-- Projects & Highlights Section -->
+  <!-- Work / Projects / Talks Section -->
   <section id="projects" class="content-sec alt-bg">
     <div class="container">
       <div class="section-head">
         <span class="section-kicker">Highlights</span>
-        <h2>Selected Projects &amp; Talks</h2>
+        <h2>Selected Work &amp; Talks</h2>
       </div>
       <div class="projects-grid">
-        
         <article class="card">
+          <div class="card-accent-line"></div>
           <div>
-            <div class="card-top-accent">
-              <span class="card-num">01</span>
-              <span class="card-sparkle" aria-hidden="true">✦</span>
-            </div>
-            <h3>Toastmasters Talks</h3>
-            <p>Developing leadership and public speaking confidence through structured speeches and tech workshops.</p>
-            <div class="tags">
-              <span class="tag">Public Speaking</span>
-              <span class="tag">Communication</span>
-            </div>
+            <span class="card-num">01</span>
+            <h3>Interactive Tech Talks</h3>
+            <p>Hosting engaging sessions and live demos that break down tech concepts for students and peers.</p>
+            <div class="tags"><span class="tag">Public Speaking</span><span class="tag">Demos</span><span class="tag">Community</span></div>
           </div>
           <div class="card-links"><a href="#contact">Ask About Talks &rarr;</a></div>
         </article>
-
         <article class="card">
+          <div class="card-accent-line"></div>
           <div>
-            <div class="card-top-accent">
-              <span class="card-num">02</span>
-              <span class="card-sparkle" aria-hidden="true">✦</span>
-            </div>
+            <span class="card-num">02</span>
             <h3>Personal Portfolio Website</h3>
             <p>Designed and launched a fast, clean personal website hosted for free on GitHub Pages.</p>
-            <div class="tags">
-              <span class="tag">HTML &amp; CSS</span>
-              <span class="tag">GitHub Pages</span>
-            </div>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">GitHub Pages</span></div>
           </div>
           <div class="card-links"><a href="https://github.com/RAM-Hud/RAM-hud" target="_blank" rel="noopener">View Source &rarr;</a></div>
         </article>
-
         <article class="card">
+          <div class="card-accent-line"></div>
           <div>
+            <span class="card-num">03</span>
+            <h3>Code Experiments &amp; Tools</h3>
+            <p>A growing collection of small web utilities, scripts, and hands-on learning projects.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Git</span><span class="tag">Web Design</span></div>
+          </div>
+          <div class="card-links"><a href="https://github.com/RAM-Hud" target="_blank" rel="noopener">Explore GitHub &rarr;</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Stacked Photo Gallery Section -->
+  <section id="gallery" class="content-sec">
+    <div class="container gallery-wrap">
+      <div class="section-head" style="margin-bottom: 0.5rem;">
+        <span class="section-kicker">Snapshots</span>
+        <h2>Moments &amp; Gallery</h2>
+        <p class="gallery-subtitle">Tap or swipe the photo stack to flip through moments.</p>
+      </div>
+      <div class="stack-stage" id="photo-stack" aria-label="Interactive photo stack">
+          <div class="stack-card" data-caption="Presenting on stage" data-index="0">
+            <img src="presentation.jpg" alt="Presenting on stage" onerror="this.onerror=null;this.src='https://placehold.co/540x680/e2e8f0/334155?text=Presenting%20on%20stage';" draggable="false" />
+          </div>
+          <div class="stack-card" data-caption="Behind the scenes &amp; setup" data-index="1">
+            <img src="moment-2.jpg" alt="Behind the scenes &amp; setup" onerror="this.onerror=null;this.src='https://placehold.co/540x680/dbeafe/1e40af?text=Behind%20the%20scenes%20%26%20setup';" draggable="false" />
+          </div>
+          <div class="stack-card" data-caption="Workshop &amp; community session" data-index="2">
+            <img src="moment-3.jpg" alt="Workshop &amp; community session" onerror="this.onerror=null;this.src='https://placehold.co/540x680/e0e7ff/3730a3?text=Workshop%20%26%20community%20session';" draggable="false" />
+          </div>
+          <div class="stack-card" data-caption="Latest project snapshot" data-index="3">
+            <img src="moment-4.jpg" alt="Latest project snapshot" onerror="this.onerror=null;this.src='https://placehold.co/540x680/f1f5f9/475569?text=Latest%20project%20snapshot';" draggable="false" />
+          </div>
+      </div>
+      <div class="stack-meta">
+        <div class="stack-caption" id="stack-caption"></div>
+        <div class="stack-controls">
+          <button type="button" class="stack-btn" id="stack-prev" aria-label="Previous photo">&larr;</button>
+          <span class="stack-counter" id="stack-counter">1 / 4</span>
+          <button type="button" class="stack-btn" id="stack-next" aria-label="Next photo">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- About & Skills Section -->
+  <section id="about" class="content-sec alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Background</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card about-text">
+          <p>I enjoy working at the intersection of technology and communication. Whether I&#39;m building a clean web page or speaking in front of a room, I focus on clarity, energy, and impact.</p>
+          <p>Outside of coding and presenting, I love exploring new tools, learning from the community, and sharing what I discover along the way.</p>
+        </div>
+        <div class="about-card">
+          <h3 class="skills-title">Skills &amp; Strengths</h3>
+          <ul class="skills-list">
+            <li>Public Speaking</li>
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript</li>
+            <li>Git &amp; GitHub</li>
+            <li>Presentations</li>
+            <li>Problem Solving</li>
+            <li>Responsive Design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Contact Section -->
+  <section id="contact" class="content-sec">
+    <div class="container">
+      <div class="contact-box">
+        <span class="section-kicker">Get In Touch</span>
+        <h2>Let's Connect &amp; Create</h2>
+        <p>Have an idea, a speaking invite, or a project you'd like to collaborate on? I'd love to hear from you.</p>
+        <a href="mailto:your-email@example.com" class="btn btn-primary">Send an Email &rarr;</a>
+        <div class="social-links"><a href="https://github.com/RAM-Hud" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      &copy; 2026 RAM-hud. Crafted with a clean light theme &amp; hosted on GitHub Pages.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      try {
+        var stage = document.getElementById("photo-stack");
+        if (!stage) return;
+        var cards = Array.prototype.slice.call(stage.querySelectorAll(".stack-card"));
+        if (!cards.length) return;
+        var captionEl = document.getElementById("stack-caption");
+        var counterEl = document.getElementById("stack-counter");
+        var prevBtn = document.getElementById("stack-prev");
+        var nextBtn = document.getElementById("stack-next");
+        var current = 0;
+        var busy = false;
+        function layoutStack() {
+          var total = cards.length;
+          for (var i = 0; i < total; i++) {
+            var offset = (i - current + total) % total;
+            cards[i].setAttribute("data-pos", offset < 4 ? String(offset) : "hidden");
+          }
+          if (captionEl) captionEl.textContent = cards[current].getAttribute("data-caption") || "";
+          if (counterEl) counterEl.textContent = (current + 1) + " / " + total;
+        }
+        function stepNext() {
+          if (cards.length < 2 || busy) return;
+          busy = true;
+          var topCard = cards[current];
+          topCard.classList.add("is-flipping");
+          setTimeout(function () {
+            topCard.classList.remove("is-flipping");
+            current = (current + 1) % cards.length;
+            layoutStack();
+            busy = false;
+          }, 260);
+        }
+        function stepPrev() {
+          if (cards.length < 2 || busy) return;
+          current = (current - 1 + cards.length) % cards.length;
+          layoutStack();
+        }
+        stage.addEventListener("click", stepNext);
+        if (nextBtn) nextBtn.addEventListener("click", function (e) { e.stopPropagation(); stepNext(); });
+        if (prevBtn) prevBtn.addEventListener("click", function (e) { e.stopPropagation(); stepPrev(); });
+        var startX = 0;
+        stage.addEventListener("touchstart", function (e) { if (e.touches && e.touches.length) startX = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener("touchend", function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 35) { if (dx < 0) stepNext(); else stepPrev(); }
+        }, { passive: true });
+        layoutStack();
+      } catch (err) { console.error("Gallery error:", err); }
+    })();
+  </script>
+</body>
+</html>
