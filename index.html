@@ -211,3 +211,607 @@
       background: var(--accent);
       color: #ffffff;
       box-shadow: 0 8px 20px -6px var(--accent);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Decorative Photo Frame */
+    .photo-stage {
+      position: relative;
+      max-width: 360px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .photo-offset-bg {
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border-radius: 24px;
+      background: var(--soft-bg);
+      border: 1.5px dashed var(--soft-border);
+      z-index: 0;
+    }
+
+    .photo-card {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 16px;
+      background: var(--soft-bg);
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: -14px;
+      left: -14px;
+      z-index: 2;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .floating-badge span {
+      color: var(--accent);
+    }
+
+    /* =========================================
+       5. SECTIONS & DECORATIVE HEADERS
+       ========================================= */
+    section.content-sec {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    section.alt-bg {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    /* =========================================
+       6. FANNED IMAGE STACK SECTION
+       ========================================= */
+    .stack-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 2rem 0;
+    }
+
+    .stack-container {
+      position: relative;
+      width: 320px;
+      height: 420px;
+      margin: 2rem auto;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .stack-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.1);
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, z-index 0.1s;
+      transform-origin: center bottom;
+      user-select: none;
+    }
+
+    .stack-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      background: var(--bg-soft);
+    }
+
+    /* Stack fanning styles (applied via JS based on depth) */
+    .stack-card:nth-child(1) { transform: rotate(-5deg) translate(-25px, -12px); z-index: 1; }
+    .stack-card:nth-child(2) { transform: rotate(4deg) translate(22px, -8px); z-index: 2; }
+    .stack-card:nth-child(3) { transform: rotate(-2deg) translate(-10px, -4px); z-index: 3; }
+    .stack-card:nth-child(4) { transform: rotate(0deg) translate(0, 0); z-index: 4; }
+
+    /* Gallery Controls */
+    .stack-controls-wrapper {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .stack-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .stack-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stack-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stack-nav-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .stack-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .stack-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--soft-bg);
+      transform: scale(1.05);
+    }
+
+    /* Add Photo Button */
+    .add-photo-btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--soft-bg);
+      border: 1px dashed var(--soft-border);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .add-photo-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-style: solid;
+    }
+
+    /* =========================================
+       7. PROJECT CARDS
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--soft-border);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.09);
+    }
+
+    .card-top-accent {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--soft-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .card-sparkle {
+      color: var(--soft-border);
+      font-size: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .card-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* =========================================
+       8. ABOUT & SKILLS
+       ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .skills-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .skills-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+    }
+
+    .skill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* =========================================
+       9. CONTACT BOX & FOOTER
+       ========================================= */
+    .contact-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, var(--soft-bg) 100%);
+      border: 1px solid var(--soft-border);
+      border-radius: 24px;
+      padding: 3.25rem 2rem;
+      text-align: center;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.07);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      max-width: 48ch;
+      margin: 0 auto 1.85rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       10. RESPONSIVE MOBILE STYLES
+       ========================================= */
+    @media (max-width: 780px) {
+      .hero { padding: 3.5rem 0 4rem; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+        text-align: center;
+      }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .btn-group { justify-content: center; }
+      .photo-stage { order: -1; max-width: 280px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1.1rem; }
+      .stack-container { width: 270px; height: 350px; }
+      .stack-controls-wrapper { flex-direction: column; text-align: center; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span>R.A.M Hudhaif</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero-backdrop">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>Bsc.Hons Mectronic UG</span>
+          </div>
+          <h1>Talking and Thinking...</h1>
+          <p>Hi, I'm R.A.M Hudhaif.</p>
+          <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">Explore My Work &rarr;</a>
+            <a href="#contact" class="btn btn-secondary">Say Hello</a>
+          </div>
+        </div>
+
+        <div class="photo-stage">
+          <div class="photo-offset-bg"></div>
+          <div class="photo-card">
+            <img
+              src="presentation.jpg"
+              alt="R.A.M Hudhaif portrait"
+              class="hero-img"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x760/ecfdf5/059669?text=R.A.M%20Hudhaif';"
+            />
+          </div>
+          <div class="floating-badge">
+            <span>✦</span> R.A.M Hudhaif
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Captured Moments (Fanned Image Stack Gallery Section) -->
+  <section id="gallery" class="content-sec">
+    <div class="container">
+      <div class="section-head" style="text-align: center; margin-bottom: 1.5rem;">
+        <span class="section-kicker">Moments &amp; Events</span>
+        <h2>Captured Moments</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 1rem;">Click cards or use buttons to cycle through photos</p>
+      </div>
+
+      <div class="stack-section">
+        <!-- Interactive Fanned Image Stack -->
+        <div class="stack-container" id="photoStack" onclick="cycleStack()">
+          <!-- Card 4 (Top) -->
+          <div class="stack-card" data-caption="Keynote Presentation — Speech & Tech">
+            <img src="presentation.jpg" alt="Presentation photo" onerror="this.src='https://placehold.co/600x800/ecfdf5/059669?text=Presentation+Moment'">
+          </div>
+          <!-- Card 3 -->
+          <div class="stack-card" data-caption="Mechatronics & Robotics Lab Session">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="Mechatronics Lab">
+          </div>
+          <!-- Card 2 -->
+          <div class="stack-card" data-caption="Public Speaking & Workshop Group">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Workshop Group">
+          </div>
+          <!-- Card 1 (Bottom) -->
+          <div class="stack-card" data-caption="Tech Project Showcase">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="Tech Showcase">
+          </div>
+        </div>
+
+        <!-- Stack Controls -->
+        <div class="stack-controls-wrapper">
+          <div class="stack-meta">
+            <span class="stack-counter" id="stackCounter">Photo 1 of 4</span>
+            <span class="stack-caption" id="stackCaption">Keynote Presentation — Speech & Tech</span>
+          </div>
+          <div class="stack-nav-btns">
+            <button class="stack-btn" onclick="prevCard(); event.stopPropagation();" aria-label="Previous photo">&larr;</button>
+            <button class="stack-btn" onclick="cycleStack(); event.stopPropagation();" aria-label="Next photo">&rarr;</button>
+            <button class="add-photo-btn" onclick="addPhotoPrompt(); event.stopPropagation();">+ Add Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & Highlights Section -->
+  <section id="projects" class="content-sec alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Highlights</span>
+        <h2>Selected Projects &amp; Talks</h2>
+      </div>
+      <div class="projects-grid">
+        
+        <article class="card">
+          <div>
+            <div class="card-top-accent">
+              <span class="card-num">01</span>
+              <span class="card-sparkle" aria-hidden="true">✦</span>
+            </div>
+            <h3>Toastmasters Talks</h3>
+            <p>Developing leadership and public speaking confidence through structured speeches and tech workshops.</p>
+            <div class="tags">
+              <span class="tag">Public Speaking</span>
+              <span class="tag">Communication</span>
+            </div>
+          </div>
+          <div class="card-links"><a href="#contact">Ask About Talks &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top-accent">
+              <span class="card-num">02</span>
+              <span class="card-sparkle" aria-hidden="true">✦</span>
+            </div>
+            <h3>Personal Portfolio Website</h3>
+            <p>Designed and launched a fast, clean personal website hosted for free on GitHub Pages.</p>
+            <div class="tags">
+              <span class="tag">HTML &amp; CSS</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+          </div>
+          <div class="card-links"><a href="https://github.com/RAM-Hud/RAM-hud" target="_blank" rel="noopener">View Source &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <div>
