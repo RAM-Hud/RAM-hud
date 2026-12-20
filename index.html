@@ -1,19 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rivera — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Alex Rivera, showcasing selected projects and experience." />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.6; color: #222; }
-    h1 { margin-bottom: 0.25rem; }
-    a { color: #0066cc; }
+    /* =========================================
+       1. THEME VARIABLES (Edit colors here)
+       ========================================= */
+    :root {
+      --bg: #ffffff;
+      --bg-card: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --tag-bg: #eff6ff;
+      --tag-text: #1d4ed8;
+      --max-width: 960px;
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-card: #131c31;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --tag-bg: #1e3a8a;
+        --tag-text: #bfdbfe;
+      }
+    }
+
+    /* =========================================
+       2. BASE STYLES
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* =========================================
+       3. NAVIGATION
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* =========================================
+       4. HERO SECTION
+       ========================================= */
+    .hero {
+      padding: 6rem 0 5rem;
+      border-top: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* =========================================
+       5. PROJECTS GRID
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    .card-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       6. ABOUT & SKILLS
+       ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .skills-list li {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* =========================================
+       7. CONTACT & FOOTER
+       ========================================= */
+    .contact-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      max-width: 48ch;
+      margin: 0 auto 1.75rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       8. MOBILE ADJUSTMENTS
+       ========================================= */
+    @media (max-width: 700px) {
+      .hero {
+        padding: 4rem 0 3.5rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Your Name</h1>
-  <p>Welcome to my personal website. I build things and share my work here.</p>
-  <h2>Contact</h2>
-  <p>Reach me at <a href="mailto:you@example.com">you@example.com</a>.</p>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Alex Rivera</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <span class="hero-eyebrow">Available for new opportunities</span>
+      <h1>Building clean, fast web experiences.</h1>
+      <p>
+        I'm Alex, a developer and designer focused on turning complex ideas into simple,
+        accessible digital products. Currently working on web apps, design systems, and open-source tools.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="card">
+          <div>
+            <h3>TaskFlow Dashboard</h3>
+            <p>A lightweight project tracker built for small teams, featuring keyboard shortcuts and offline sync.</p>
+            <div class="tags">
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">UI Design</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://example.com" target="_blank" rel="noopener">Live Demo &rarr;</a>
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div>
+            <h3>Weatherly CLI &amp; Web</h3>
+            <p>Minimalist forecast tool pulling real-time atmospheric data with zero ads and sub-second load times.</p>
+            <div class="tags">
+              <span class="tag">REST API</span>
+              <span class="tag">Responsive</span>
+              <span class="tag">Performance</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://example.com" target="_blank" rel="noopener">Live Demo &rarr;</a>
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <div>
+            <h3>Personal Finance Calculator</h3>
+            <p>An interactive budget and savings visualizer that helps users plan monthly goals right in the browser.</p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Data Viz</span>
+              <span class="tag">Accessibility</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://example.com" target="_blank" rel="noopener">Live Demo &rarr;</a>
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I enjoy working at the intersection of clean code and thoughtful design. Over the past few years,
+            I've helped teams ship responsive websites, streamline workflows, and improve site performance.
+          </p>
+          <p>
+            When I'm not at my desk, you can usually find me reading, exploring new coffee shops, or tinkering
+            with side projects.
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Tools &amp; Skills</h3>
+          <ul class="skills-list">
+            <li>HTML5 &amp; CSS3</li>
+            <li>JavaScript</li>
+            <li>Git &amp; GitHub</li>
+            <li>Responsive Design</li>
+            <li>UI / UX</li>
+            <li>Figma</li>
+            <li>Accessibility</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>Let's Work Together</h2>
+        <p>
+          Have a project in mind, a role you'd like to discuss, or just want to say hello?
+          My inbox is always open.
+        </p>
+        <a href="mailto:you@example.com" class="btn btn-primary">Send an Email</a>
+        <div class="social-links">
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/yourusername" target="_blank" rel="noopener">X / Twitter</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Alex Rivera. Built with HTML &amp; CSS and hosted on GitHub Pages.
+    </div>
+  </footer>
+
 </body>
 </html>
